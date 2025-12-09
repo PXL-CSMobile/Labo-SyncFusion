@@ -4,184 +4,49 @@
              xmlns:vm="clr-namespace:PieShop.App.ViewModels"
              xmlns:models="clr-namespace:PieShop.App.Models"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
-             xmlns:syncfusion="clr-namespace:Syncfusion.Maui.DataGrid;assembly=Syncfusion.Maui.DataGrid"
              BackgroundImageSource="patternwide.png"
              x:Class="PieShop.App.Views.CartView"
              x:DataType="vm:CartViewModel"
              x:Name="CartOverview"
              Title="CartView">
-
     <ContentPage.Behaviors>
         <toolkit:EventToCommandBehavior
-            EventName="Appearing"
-            BindingContext="{Binding Path=BindingContext, Source={x:Reference CartOverview}}"
-            Command="{Binding LoadDataCommand}" />
+                EventName="Appearing"
+                BindingContext="{Binding Path=BindingContext, Source={x:Reference CartOverview}}"
+                Command="{Binding LoadDataCommand}" />
     </ContentPage.Behaviors>
-
-    <ContentPage.Resources>
-        <!-- Frisse kaart-stijl voor de container -->
-        <Style x:Key="CardContainerStyle" TargetType="Frame">
-            <Setter Property="Padding" Value="16" />
-            <Setter Property="Margin" Value="16,12" />
-            <Setter Property="HasShadow" Value="True" />
-            <Setter Property="CornerRadius" Value="18" />
-            <Setter Property="BackgroundColor" Value="White" />
-            <Setter Property="BorderColor" Value="#e5e5e5" />
-        </Style>
-
-        <Style x:Key="PrimaryTotalLabelStyle" TargetType="Label">
-            <Setter Property="FontSize" Value="22" />
-            <Setter Property="FontAttributes" Value="Bold" />
-            <Setter Property="TextColor" Value="#2c3e50" />
-        </Style>
-
-        <Style x:Key="SecondaryLabelStyle" TargetType="Label">
-            <Setter Property="FontSize" Value="13" />
-            <Setter Property="TextColor" Value="#7f8c8d" />
-        </Style>
-    </ContentPage.Resources>
-
-    <Grid RowDefinitions="Auto,*,Auto">
-
-        <!-- Header / titelkaart -->
-        <Frame Grid.Row="0" Style="{StaticResource CardContainerStyle}" Margin="16,16,16,8">
-            <VerticalStackLayout Spacing="4">
-                <Label Text="Jouw winkelmandje"
-                       FontSize="20"
-                       FontAttributes="Bold"
-                       TextColor="#2c3e50" />
-                <Label Text="{Binding CartItems.Count, StringFormat='Aantal items: {0}'}"
-                       Style="{StaticResource SecondaryLabelStyle}" />
-            </VerticalStackLayout>
-        </Frame>
-
-        <!-- Hoofdkaart met Syncfusion DataGrid -->
-        <Frame Grid.Row="1" Style="{StaticResource CardContainerStyle}" Margin="16,0,16,8">
-            <Grid>
-                <!-- Leegte-boodschap -->
-                <Grid x:Name="EmptyViewGrid"
-                      IsVisible="{Binding CartItems.Count, Converter={toolkit:IntToBoolConverter}, ConverterParameter=Invert}">
-                    <Label Text="Je winkelmandje is nog leeg."
-                           FontAttributes="Italic"
-                           TextColor="#7f8c8d"
-                           HorizontalOptions="Center"
-                           VerticalOptions="Center" />
-                </Grid>
-
-                <!-- DataGrid wanneer er items zijn -->
-                <syncfusion:SfDataGrid x:Name="CartGrid"
-                                       IsVisible="{Binding CartItems.Count, Converter={toolkit:IntToBoolConverter}}"
-                                       ItemsSource="{Binding CartItems}"
-                                       AutoGenerateColumns="False"
-                                       HeaderGridLinesVisibility="Horizontal"
-                                       GridLinesVisibility="Horizontal"
-                                       SelectionMode="None"
-                                       AllowSorting="False"
-                                       RowHeight="56"
-                                       HeaderRowHeight="40"
-                                       ColumnHeaderHeight="40"
-                                       ColumnSizer="AutoWithLastColumnFill">
-
-                    <syncfusion:SfDataGrid.Columns>
-
-                        <!-- Taartnaam -->
-                        <syncfusion:DataGridTextColumn MappingName="PieName"
-                                                       HeaderText="Taart"
-                                                       HeaderTextAlignment="Start"
-                                                       TextAlignment="Start" />
-
-                        <!-- Prijs -->
-                        <syncfusion:DataGridNumericColumn MappingName="Price"
-                                                          HeaderText="Prijs"
-                                                          Format="C"
-                                                          HeaderTextAlignment="End"
-                                                          NumberDecimalDigits="2"
-                                                          TextAlignment="End" />
-
-                        <!-- Aantal (template met +/-) -->
-                        <syncfusion:DataGridTemplateColumn HeaderText="Aantal"
-                                                           MappingName="Quantity"
-                                                           Width="110">
-                            <syncfusion:DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate x:DataType="models:CartItem">
-                                    <HorizontalStackLayout Spacing="4"
-                                                           HorizontalOptions="Center"
-                                                           VerticalOptions="Center">
-                                        <Button Text="-"
-                                                Padding="0"
-                                                WidthRequest="28"
-                                                HeightRequest="28"
-                                                CornerRadius="14"
-                                                FontSize="14"
-                                                BackgroundColor="#ecf0f1"
-                                                TextColor="#2c3e50"
-                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CartViewModel}}, Path=DecreaseQuantityCommand}"
-                                                CommandParameter="{Binding .}" />
-                                        <Label Text="{Binding Quantity}"
-                                               FontAttributes="Bold"
-                                               HorizontalOptions="Center"
-                                               VerticalOptions="Center" />
-                                        <Button Text="+"
-                                                Padding="0"
-                                                WidthRequest="28"
-                                                HeightRequest="28"
-                                                CornerRadius="14"
-                                                FontSize="14"
-                                                BackgroundColor="#3498db"
-                                                TextColor="White"
-                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CartViewModel}}, Path=IncreaseQuantityCommand}"
-                                                CommandParameter="{Binding .}" />
-                                    </HorizontalStackLayout>
-                                </DataTemplate>
-                            </syncfusion:DataGridTemplateColumn.CellTemplate>
-                        </syncfusion:DataGridTemplateColumn>
-
-                        <!-- Verwijder-knop -->
-                        <syncfusion:DataGridTemplateColumn HeaderText=""
-                                                           Width="52">
-                            <syncfusion:DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate x:DataType="models:CartItem">
-                                    <ImageButton Source="cart_remove.png"
-                                                 WidthRequest="32"
-                                                 HeightRequest="32"
-                                                 BackgroundColor="Transparent"
-                                                 HorizontalOptions="Center"
-                                                 VerticalOptions="Center"
-                                                 Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CartViewModel}}, Path=RemovePieFromCartCommand}"
-                                                 CommandParameter="{Binding .}" />
-                                </DataTemplate>
-                            </syncfusion:DataGridTemplateColumn.CellTemplate>
-                        </syncfusion:DataGridTemplateColumn>
-
-                    </syncfusion:SfDataGrid.Columns>
-                </syncfusion:SfDataGrid>
-            </Grid>
-        </Frame>
-
-        <!-- Totaal + afreken-knop -->
-        <Frame Grid.Row="2" Style="{StaticResource CardContainerStyle}" Margin="16,0,16,16">
-            <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
-
-                <VerticalStackLayout Grid.Column="0"
-                                     VerticalOptions="Center"
-                                     Spacing="2">
-                    <Label Text="Totaal"
-                           Style="{StaticResource SecondaryLabelStyle}" />
-                    <Label Text="{Binding Total, StringFormat='{0:c}'}"
-                           Style="{StaticResource PrimaryTotalLabelStyle}" />
-                </VerticalStackLayout>
-
-                <Button Grid.Column="1"
-                        Text="Afrekenen"
-                        Padding="18,10"
-                        CornerRadius="24"
-                        BackgroundColor="#27ae60"
-                        TextColor="White"
-                        FontAttributes="Bold"
-                        VerticalOptions="Center"
-                        Command="{Binding CheckoutCommand}" />
-            </Grid>
-        </Frame>
-
+    <Grid RowDefinitions="*, Auto">
+        <CollectionView ItemsSource="{Binding CartItems}">
+            <CollectionView.EmptyView>
+                <Label Text="Winkelwagen is leeg" VerticalOptions="Center" HorizontalOptions="Center"/>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:CartItem">
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem 
+                                   IconImageSource="cart_remove.png"
+                                   Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CartViewModel}},Path=RemovePieFromCartCommand}"
+                                   CommandParameter="{Binding .}"/>
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <Grid ColumnSpacing="15"  Margin="5" BackgroundColor="White" RowSpacing="2" 
+                              RowDefinitions="*,*" ColumnDefinitions="*,Auto">
+                            <Label Grid.Row="0" Grid.Column="0" Text="{Binding PieName}"/>
+                            <Label Grid.Row="1" Grid.Column="0" Text="{Binding Price}"/>
+                            <Entry Grid.Row="0" Grid.Column="1" Grid.RowSpan="2" Keyboard="Numeric" Text="{Binding Quantity}" WidthRequest="50" HorizontalTextAlignment="Center"/>
+                        </Grid>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Label Grid.Row="1"
+            Text="{Binding Total, StringFormat='{0:c}'}"
+            Padding="10"
+            FontSize="Large"
+            HorizontalTextAlignment="End"
+            VerticalTextAlignment="Center"/>
+        
     </Grid>
 </ContentPage>
