@@ -23,7 +23,6 @@ namespace PieShop.App.ViewModels
         private readonly IMediaPicker _mediaPicker;
         private readonly IDialogService _dialog;
 
-        // public ICommand SaveCommand { get; }
 
         public PieDetailViewModel(
             IPieRepository pieRepository, 
