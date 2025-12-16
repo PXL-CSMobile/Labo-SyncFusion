@@ -168,7 +168,6 @@
             </Grid>
         </Border>
 
-
         <Border Grid.Row="2"
                 Style="{StaticResource CardBorderStyle}"
                 Margin="16,0,16,16">

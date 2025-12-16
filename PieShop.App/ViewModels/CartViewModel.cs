@@ -39,7 +39,7 @@ namespace PieShop.App.ViewModels
         [RelayCommand]
         private async Task RemovePieFromCart(CartItem item)
         {
-            _repository.RemoveFromCartAsync(item.Id);
+            await _repository.RemoveFromCartAsync(item.Id);
             CartItems.Remove(item);
             OnPropertyChanged(nameof(Total));
         }
