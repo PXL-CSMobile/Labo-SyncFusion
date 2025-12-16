@@ -4,6 +4,7 @@ using Microsoft.Extensions.Logging;
 using PieShop.App.Services;
 using PieShop.App.ViewModels;
 using PieShop.App.Views;
+using Syncfusion.Maui.Core.Hosting;
 using System.Net.Http.Headers;
 
 namespace PieShop.App
@@ -12,10 +13,13 @@ namespace PieShop.App
     {
         public static MauiApp CreateMauiApp()
         {
+            Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("Ngo9BigBOggjGyl/VkR+XU9Ff1RDX3xKf0x/TGpQb19xflBPallYVBYiSV9jS3tSdERlWXxacnFURGdcV091XQ==");
+
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
                 .UseMauiCommunityToolkit()
+                .ConfigureSyncfusionCore()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
